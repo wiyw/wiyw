@@ -216,6 +216,7 @@ def main():
     cards = ASSETS / "cards"
     (cards / "jb-research.svg").write_text(project_card("jb-research", "iOS 27.0.1 → 27.2 patch diffing", "C · arm64e", data))
     (cards / "sekaipop-omdrop.svg").write_text(project_card("sekaipop-omdrop", "Omdrop plugin for SekaiPop", "QML · JavaScript", data))
+    (cards / "lfs-build.svg").write_text(project_card("lfs-build", "yes i am building linux arm from scratch you cant stop me", "Shell", data))
 
 
 if __name__ == "__main__":
