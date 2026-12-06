@@ -24,7 +24,7 @@
 <td width="50%"><a href="https://github.com/wiyw/sekaipop-omdrop"><img src="assets/cards/sekaipop-omdrop.svg" alt="sekaipop-omdrop — QML plugin for SekaiPop" width="100%" /></a></td>
 </tr>
 <tr>
-<td width="50%"><a href="https://github.com/horizon-rust/horizon"><img src="assets/cards/horizon.png" alt="horizon — Minecraft: Java Edition in Rust" width="100%" /></a></td>
+<td width="50%"><a href="https://github.com/wiyw/horizon"><img src="assets/cards/horizon.png" alt="horizon — Minecraft: Java Edition in Rust" width="100%" /></a></td>
 <td width="50%"><a href="https://github.com/Blapples/SekaiPop"><img src="assets/cards/SekaiPop.png" alt="SekaiPop — Project Sekai Quickshell rice" width="100%" /></a></td>
 </tr>
 </table>
@@ -34,7 +34,7 @@
 <details>
 <summary><sub>more repositories</sub></summary>
 
-<p><sub><a href="https://github.com/wiyw/orbi-app-security-pocs">orbi-app-security-pocs</a> · <a href="https://github.com/wiyw/slack-clone">slack-clone</a> · <a href="https://github.com/wiyw/Invention-Convention-2026">Invention-Convention-2026</a> · <a href="https://github.com/wiyw/nixos-config">nixos-config</a></sub></p>
+<p><sub><a href="https://github.com/wiyw/orbi-app-security-pocs">orbi-app-security-pocs</a> · <a href="https://github.com/wiyw/slack-clone">slack-clone</a> · <a href="https://github.com/wiyw/Invention-Convention-2026">Invention-Convention-2026</a> · <a href="https://github.com/wiyw/nixos-config">nixos-config</a> · <a href="https://github.com/wiyw/lfs-build">lfs-build</a> · <a href="https://github.com/wiyw/capplayground">capplayground</a></sub></p>
 
 </details>
 
