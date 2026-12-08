@@ -25,7 +25,7 @@
   <text x="30" y="216" font-family="Fira Code, SF Mono, Menlo, Consolas, monospace" font-size="17"><tspan fill="#aab4bb">stack</tspan></text>
   <text x="198" y="216" font-family="Fira Code, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#f2f5f7">C · arm64e</text>
   <text x="30" y="254" font-family="Fira Code, SF Mono, Menlo, Consolas, monospace" font-size="17"><tspan fill="#aab4bb">stars</tspan></text>
-  <text x="198" y="254" font-family="Fira Code, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#f2f5f7">2</text>
+  <text x="198" y="254" font-family="Fira Code, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#f2f5f7">3</text>
   <text x="30" y="292" font-family="Fira Code, SF Mono, Menlo, Consolas, monospace" font-size="17"><tspan fill="#aab4bb">repo</tspan></text>
   <text x="198" y="292" font-family="Fira Code, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#f2f5f7">wiyw/jb-research</text>
   <line x1="660" y1="110" x2="660" y2="470" stroke="#242b31"/>
