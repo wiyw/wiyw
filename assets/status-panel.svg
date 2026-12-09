@@ -23,26 +23,26 @@
   <text x="30" y="156" font-family="Fira Code, SF Mono, Menlo, Consolas, monospace" font-size="17"><tspan fill="#aab4bb">stars</tspan></text>
   <text x="198" y="156" font-family="Fira Code, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#f2f5f7">4</text>
   <text x="30" y="184" font-family="Fira Code, SF Mono, Menlo, Consolas, monospace" font-size="17"><tspan fill="#aab4bb">repos</tspan></text>
-  <text x="198" y="184" font-family="Fira Code, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#f2f5f7">12</text>
+  <text x="198" y="184" font-family="Fira Code, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#f2f5f7">13</text>
   <text x="30" y="212" font-family="Fira Code, SF Mono, Menlo, Consolas, monospace" font-size="17"><tspan fill="#aab4bb">commits</tspan></text>
-  <text x="198" y="212" font-family="Fira Code, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#f2f5f7">34 in 30d</text>
+  <text x="198" y="212" font-family="Fira Code, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#f2f5f7">46 in 30d</text>
   <text x="620" y="128" font-family="Fira Code, SF Mono, Menlo, Consolas, monospace" font-size="17"><tspan fill="#aab4bb">os</tspan></text>
   <text x="788" y="128" font-family="Fira Code, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#f2f5f7">macOS / Arch Linux</text>
   <text x="620" y="156" font-family="Fira Code, SF Mono, Menlo, Consolas, monospace" font-size="17"><tspan fill="#aab4bb">based</tspan></text>
   <text x="788" y="156" font-family="Fira Code, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#f2f5f7">California, US</text>
   <text x="620" y="184" font-family="Fira Code, SF Mono, Menlo, Consolas, monospace" font-size="17"><tspan fill="#aab4bb">last commit</tspan></text>
-  <text x="788" y="184" font-family="Fira Code, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#f2f5f7">wiyw/jb-research-analysis</text>
+  <text x="788" y="184" font-family="Fira Code, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#f2f5f7">wiyw/jb-research</text>
   <text x="620" y="212" font-family="Fira Code, SF Mono, Menlo, Consolas, monospace" font-size="17"><tspan fill="#aab4bb">updated</tspan></text>
-  <text x="788" y="212" font-family="Fira Code, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#f2f5f7">2026-12-08</text>
+  <text x="788" y="212" font-family="Fira Code, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#f2f5f7">2026-12-09</text>
   <rect x="30" y="244" width="1140" height="12" rx="3" fill="#14191d"/>
-  <rect x="30.0" y="244" width="353.4" height="12" fill="#ffffff"/>
-  <rect x="383.4" y="244" width="216.6" height="12" fill="#e3e9ec"/>
-  <rect x="600.0" y="244" width="205.2" height="12" fill="#c6ced3"/>
-  <rect x="805.2" y="244" width="125.4" height="12" fill="#aab4bb"/>
-  <rect x="930.6" y="244" width="79.8" height="12" fill="#78838b"/>
-  <rect x="1010.4" y="244" width="57.0" height="12" fill="#4c555b"/>
-  <rect x="1067.4" y="244" width="102.6" height="12" fill="#2b3238"/>
-  <text x="30" y="286" font-family="Fira Code, SF Mono, Menlo, Consolas, monospace" font-size="15" fill="#aab4bb">languages  Python 31% · TypeScript 19% · Shell 18% · QML 11% · Rust 7% · Nix 5%</text>
+  <rect x="30.0" y="244" width="410.4" height="12" fill="#ffffff"/>
+  <rect x="440.4" y="244" width="193.8" height="12" fill="#e3e9ec"/>
+  <rect x="634.2" y="244" width="171.0" height="12" fill="#c6ced3"/>
+  <rect x="805.2" y="244" width="114.0" height="12" fill="#aab4bb"/>
+  <rect x="919.2" y="244" width="79.8" height="12" fill="#78838b"/>
+  <rect x="999.0" y="244" width="57.0" height="12" fill="#4c555b"/>
+  <rect x="1056.0" y="244" width="114.0" height="12" fill="#2b3238"/>
+  <text x="30" y="286" font-family="Fira Code, SF Mono, Menlo, Consolas, monospace" font-size="15" fill="#aab4bb">languages  Python 36% · TypeScript 17% · Shell 15% · QML 10% · Rust 7% · Nix 5%</text>
   <text x="30" y="318" font-family="Fira Code, SF Mono, Menlo, Consolas, monospace" font-size="13" fill="#6b757d"># auto-generated · refreshes daily</text>
   <rect class="motion" x="1150" y="304" width="11" height="18" fill="#ffffff">
     <animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite"/>
