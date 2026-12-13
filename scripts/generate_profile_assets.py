@@ -8,9 +8,26 @@ import urllib.request
 from pathlib import Path
 
 USER = "wiyw"
+ORG = "InversionStudios"
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
-MONO = "Fira Code, SF Mono, Menlo, Consolas, monospace"
+MONO = "JetBrains Mono, SF Mono, Menlo, Consolas, monospace"
+
+BG = "#0d0e14"
+SURFACE = "#13141d"
+SURFACE_2 = "#191b27"
+HAIRLINE = "#232534"
+INK = "#c0caf5"
+BODY = "#a9b1d6"
+MUTE = "#8b93b3"
+DIM = "#565f89"
+BLUE = "#7aa2f7"
+GREEN = "#9ece6a"
+YELLOW = "#e0af68"
+RED = "#f7768e"
+
+SHADES = [BLUE, "#7f8cad", "#5d6885", "#454e66", "#2f3547", HAIRLINE]
+
 STYLE = """  <style>
     .still { display: none; }
     @media (prefers-reduced-motion: reduce) {
@@ -103,23 +120,45 @@ def collect():
 
 
 def chrome(title, height):
-    return f'''  <rect x="4" y="4" width="1192" height="{height - 8}" rx="12" fill="#080a0c" stroke="#242b31"/>
-  <rect x="4" y="4" width="1192" height="40" rx="12" fill="#101417"/>
-  <rect x="4" y="28" width="1192" height="16" fill="#101417"/>
-  <line x1="4" y1="44" x2="1196" y2="44" stroke="#242b31"/>
-  <circle cx="30" cy="24" r="6" fill="#ff5f56"/>
-  <circle cx="52" cy="24" r="6" fill="#ffbd2e"/>
-  <circle cx="74" cy="24" r="6" fill="#27c93f"/>
-  <text x="600" y="29" text-anchor="middle" font-family="{MONO}" font-size="13" fill="#78838b">{esc(title)}</text>'''
+    return f'''  <rect x="4" y="4" width="1192" height="{height - 8}" rx="12" fill="{BG}" stroke="{HAIRLINE}"/>
+  <rect x="4" y="4" width="1192" height="40" rx="12" fill="{SURFACE}"/>
+  <rect x="4" y="28" width="1192" height="16" fill="{SURFACE}"/>
+  <line x1="4" y1="44" x2="1196" y2="44" stroke="{HAIRLINE}"/>
+  <circle cx="30" cy="24" r="6" fill="{RED}"/>
+  <circle cx="52" cy="24" r="6" fill="{YELLOW}"/>
+  <circle cx="74" cy="24" r="6" fill="{GREEN}"/>
+  <text x="600" y="29" text-anchor="middle" font-family="{MONO}" font-size="13" fill="{MUTE}">{esc(title)}</text>'''
+
+
+def prompt(command):
+    return (
+        f'  <text x="30" y="88" font-family="{MONO}" font-size="21">'
+        f'<tspan fill="{INK}">greyson@mac</tspan><tspan fill="{MUTE}"> ~ </tspan>'
+        f'<tspan fill="{GREEN}">%</tspan><tspan fill="{BODY}"> {esc(command)}</tspan></text>'
+    )
 
 
 def terminal_row(x, y, label, value):
-    return f'''  <text x="{x}" y="{y}" font-family="{MONO}" font-size="17"><tspan fill="#aab4bb">{esc(label)}</tspan></text>
-  <text x="{x + 168}" y="{y}" font-family="{MONO}" font-size="17" fill="#f2f5f7">{esc(value)}</text>'''
+    return f'''  <text x="{x}" y="{y}" font-family="{MONO}" font-size="17"><tspan fill="{MUTE}">{esc(label)}</tspan></text>
+  <text x="{x + 168}" y="{y}" font-family="{MONO}" font-size="17" fill="{BODY}">{esc(value)}</text>'''
+
+
+def bars():
+    widths = [420, 340, 390, 270, 320, 210]
+    return "\n".join(
+        f'  <rect x="700" y="{132 + index * 40}" width="{width}" height="8" rx="4" fill="{SHADES[index]}"/>'
+        for index, width in enumerate(widths)
+    )
+
+
+def cursor(x, y):
+    return f'''  <rect class="motion" x="{x}" y="{y}" width="11" height="18" fill="{BLUE}">
+    <animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite"/>
+  </rect>
+  <rect class="still" x="{x}" y="{y}" width="11" height="18" fill="{BLUE}"/>'''
 
 
 def status_panel(data):
-    shades = ["#ffffff", "#e3e9ec", "#c6ced3", "#aab4bb", "#78838b", "#4c555b"]
     segments = []
     legend = []
     used = 0
@@ -127,11 +166,15 @@ def status_panel(data):
         width = min(100 - used, percent)
         if width <= 0:
             break
-        segments.append(f'  <rect x="{30 + 1140 * used / 100:.1f}" y="244" width="{1140 * width / 100:.1f}" height="12" fill="{shades[index % len(shades)]}"/>')
+        segments.append(
+            f'  <rect x="{30 + 1140 * used / 100:.1f}" y="244" width="{1140 * width / 100:.1f}" height="12" fill="{SHADES[index % len(SHADES)]}"/>'
+        )
         legend.append(f'{esc(name)} {percent}%')
         used += width
     if used < 100:
-        segments.append(f'  <rect x="{30 + 1140 * used / 100:.1f}" y="244" width="{1140 * (100 - used) / 100:.1f}" height="12" fill="#2b3238"/>')
+        segments.append(
+            f'  <rect x="{30 + 1140 * used / 100:.1f}" y="244" width="{1140 * (100 - used) / 100:.1f}" height="12" fill="{HAIRLINE}"/>'
+        )
     rows = [
         (30, 128, "followers", data["followers"]),
         (30, 156, "stars", data["stars"]),
@@ -148,16 +191,13 @@ def status_panel(data):
   <desc id="status-desc">Terminal panel with live followers, stars, repositories, commits, and language mix.</desc>
 {STYLE}
 {chrome("greyson@mac — status — zsh", 340)}
-  <text x="30" y="88" font-family="{MONO}" font-size="21"><tspan fill="#ffffff">greyson@mac</tspan><tspan fill="#6b757d"> ~ % </tspan><tspan fill="#f2f5f7">status --all</tspan></text>
+{prompt("status --all")}
 {body}
-  <rect x="30" y="244" width="1140" height="12" rx="3" fill="#14191d"/>
+  <rect x="30" y="244" width="1140" height="12" rx="3" fill="{SURFACE_2}"/>
 {chr(10).join(segments)}
-  <text x="30" y="286" font-family="{MONO}" font-size="15" fill="#aab4bb">languages  {" · ".join(legend)}</text>
-  <text x="30" y="318" font-family="{MONO}" font-size="13" fill="#6b757d"># auto-generated · refreshes daily</text>
-  <rect class="motion" x="1150" y="304" width="11" height="18" fill="#ffffff">
-    <animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite"/>
-  </rect>
-  <rect class="still" x="1150" y="304" width="11" height="18" fill="#ffffff"/>
+  <text x="30" y="286" font-family="{MONO}" font-size="15" fill="{MUTE}">languages  {" · ".join(legend)}</text>
+  <text x="30" y="318" font-family="{MONO}" font-size="13" fill="{DIM}"># auto-generated · refreshes daily</text>
+{cursor(1150, 304)}
 </svg>
 '''
 
@@ -170,23 +210,17 @@ def now_line(data):
   <title id="now-title">Latest activity</title>
   <desc id="now-desc">The most recent public push and how long ago it happened.</desc>
 {STYLE}
-  <rect x="4" y="4" width="1192" height="56" rx="10" fill="#080a0c" stroke="#242b31"/>
-  <text x="30" y="40" font-family="{MONO}" font-size="16"><tspan fill="#ffffff">❯ now</tspan><tspan fill="#6b757d">  committed to </tspan><tspan fill="#f2f5f7">{esc(data["repository"])}</tspan><tspan fill="#6b757d"> · </tspan><tspan fill="#aab4bb">"{esc(message)}"</tspan><tspan fill="#6b757d"> · {esc(relative_time(data["when"]))}</tspan></text>
-  <rect class="motion" x="1160" y="27" width="10" height="16" fill="#ffffff">
+  <rect x="4" y="4" width="1192" height="56" rx="10" fill="{BG}" stroke="{HAIRLINE}"/>
+  <text x="30" y="40" font-family="{MONO}" font-size="16"><tspan fill="{GREEN}">$</tspan><tspan fill="{MUTE}"> now · committed to </tspan><tspan fill="{BODY}">{esc(data["repository"])}</tspan><tspan fill="{MUTE}"> · </tspan><tspan fill="{MUTE}">"{esc(message)}"</tspan><tspan fill="{DIM}"> · {esc(relative_time(data["when"]))}</tspan></text>
+  <rect class="motion" x="1160" y="27" width="10" height="16" fill="{BLUE}">
     <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
   </rect>
-  <rect class="still" x="1160" y="27" width="10" height="16" fill="#ffffff"/>
+  <rect class="still" x="1160" y="27" width="10" height="16" fill="{BLUE}"/>
 </svg>
 '''
 
 
 def project_card(name, about, stack, data):
-    shades = ["#ffffff", "#d6dde2", "#aab4bb", "#78838b", "#4c555b", "#3a4147"]
-    widths = [420, 340, 390, 270, 320, 210]
-    bars = "\n".join(
-        f'  <rect x="700" y="{132 + index * 40}" width="{width}" height="8" rx="4" fill="{shade}"/>'
-        for index, (width, shade) in enumerate(zip(widths, shades))
-    )
     rows = [
         (30, 140, "name", name),
         (30, 178, "about", about),
@@ -200,11 +234,36 @@ def project_card(name, about, stack, data):
   <desc id="card-desc">{esc(about)}</desc>
 {STYLE}
 {chrome(f"greyson@mac — {name} — zsh", 600)}
-  <text x="30" y="88" font-family="{MONO}" font-size="21"><tspan fill="#ffffff">greyson@mac</tspan><tspan fill="#6b757d"> ~ % </tspan><tspan fill="#f2f5f7">cat {esc(name)}.md</tspan></text>
+{prompt(f"cat {name}.md")}
 {body}
-  <line x1="660" y1="110" x2="660" y2="470" stroke="#242b31"/>
-{bars}
-  <text x="30" y="540" font-family="{MONO}" font-size="13" fill="#6b757d"># auto-generated · refreshes daily</text>
+  <line x1="660" y1="110" x2="660" y2="470" stroke="{HAIRLINE}"/>
+{bars()}
+  <text x="30" y="540" font-family="{MONO}" font-size="13" fill="{DIM}"># auto-generated · refreshes daily</text>
+</svg>
+'''
+
+
+def org_card(org, about):
+    data = api(f"orgs/{org}")
+    site = data.get("blog") or ""
+    rows = [
+        (30, 140, "name", data.get("name") or org),
+        (30, 178, "about", about),
+        (30, 216, "site", site),
+        (30, 254, "repos", data.get("public_repos", 0)),
+        (30, 292, "org", data.get("login") or org),
+    ]
+    body = "\n".join(terminal_row(x, y, label, value) for x, y, label, value in rows)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-labelledby="card-title card-desc">
+  <title id="card-title">{esc(org)}</title>
+  <desc id="card-desc">{esc(about)}</desc>
+{STYLE}
+{chrome(f"greyson@mac — {org} — zsh", 600)}
+{prompt(f"cat {org}.md")}
+{body}
+  <line x1="660" y1="110" x2="660" y2="470" stroke="{HAIRLINE}"/>
+{bars()}
+  <text x="30" y="540" font-family="{MONO}" font-size="13" fill="{DIM}"># {esc(site)}</text>
 </svg>
 '''
 
@@ -214,9 +273,11 @@ def main():
     (ASSETS / "status-panel.svg").write_text(status_panel(data))
     (ASSETS / "now.svg").write_text(now_line(data))
     cards = ASSETS / "cards"
-    (cards / "jb-research.svg").write_text(project_card("jb-research", "iOS 27.0.1 → 27.2 patch diffing", "C · arm64e", data))
+    (cards / "jb-research.svg").write_text(project_card("jb-research", "iOS 27.0.1 → 27.2 patch diffing", "Python · ipsw", data))
     (cards / "sekaipop-omdrop.svg").write_text(project_card("sekaipop-omdrop", "Omdrop plugin for SekaiPop", "QML · JavaScript", data))
     (cards / "lfs-build.svg").write_text(project_card("lfs-build", "yes i am building linux arm from scratch you cant stop me", "Shell", data))
+    (cards / "unoq-llm.svg").write_text(project_card("unoq-llm", "Yocto layer for the Arduino UNO Q", "Shell · Yocto", data))
+    (cards / "inversionstudios.svg").write_text(org_card(ORG, "Real estate photography · 3D modeling"))
 
 
 if __name__ == "__main__":

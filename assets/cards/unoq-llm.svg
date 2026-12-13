@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-labelledby="card-title card-desc">
+  <title id="card-title">unoq-llm</title>
+  <desc id="card-desc">Yocto layer for the Arduino UNO Q</desc>
+  <style>
+    .still { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .motion { display: none; }
+      .still { display: block; }
+    }
+  </style>
+
+  <rect x="4" y="4" width="1192" height="592" rx="12" fill="#0d0e14" stroke="#232534"/>
+  <rect x="4" y="4" width="1192" height="40" rx="12" fill="#13141d"/>
+  <rect x="4" y="28" width="1192" height="16" fill="#13141d"/>
+  <line x1="4" y1="44" x2="1196" y2="44" stroke="#232534"/>
+  <circle cx="30" cy="24" r="6" fill="#f7768e"/>
+  <circle cx="52" cy="24" r="6" fill="#e0af68"/>
+  <circle cx="74" cy="24" r="6" fill="#9ece6a"/>
+  <text x="600" y="29" text-anchor="middle" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="13" fill="#8b93b3">greyson@mac — unoq-llm — zsh</text>
+  <text x="30" y="88" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="21"><tspan fill="#c0caf5">greyson@mac</tspan><tspan fill="#8b93b3"> ~ </tspan><tspan fill="#9ece6a">%</tspan><tspan fill="#a9b1d6"> cat unoq-llm.md</tspan></text>
+  <text x="30" y="140" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="17"><tspan fill="#8b93b3">name</tspan></text>
+  <text x="198" y="140" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#a9b1d6">unoq-llm</text>
+  <text x="30" y="178" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="17"><tspan fill="#8b93b3">about</tspan></text>
+  <text x="198" y="178" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#a9b1d6">Yocto layer for the Arduino UNO Q</text>
+  <text x="30" y="216" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="17"><tspan fill="#8b93b3">stack</tspan></text>
+  <text x="198" y="216" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#a9b1d6">Shell · Yocto</text>
+  <text x="30" y="254" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="17"><tspan fill="#8b93b3">stars</tspan></text>
+  <text x="198" y="254" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#a9b1d6">0</text>
+  <text x="30" y="292" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="17"><tspan fill="#8b93b3">repo</tspan></text>
+  <text x="198" y="292" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#a9b1d6">wiyw/unoq-llm</text>
+  <line x1="660" y1="110" x2="660" y2="470" stroke="#232534"/>
+  <rect x="700" y="132" width="420" height="8" rx="4" fill="#7aa2f7"/>
+  <rect x="700" y="172" width="340" height="8" rx="4" fill="#7f8cad"/>
+  <rect x="700" y="212" width="390" height="8" rx="4" fill="#5d6885"/>
+  <rect x="700" y="252" width="270" height="8" rx="4" fill="#454e66"/>
+  <rect x="700" y="292" width="320" height="8" rx="4" fill="#2f3547"/>
+  <rect x="700" y="332" width="210" height="8" rx="4" fill="#232534"/>
+  <text x="30" y="540" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="13" fill="#565f89"># auto-generated · refreshes daily</text>
+</svg>

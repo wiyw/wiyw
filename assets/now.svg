@@ -9,10 +9,10 @@
     }
   </style>
 
-  <rect x="4" y="4" width="1192" height="56" rx="10" fill="#080a0c" stroke="#242b31"/>
-  <text x="30" y="40" font-family="Fira Code, SF Mono, Menlo, Consolas, monospace" font-size="16"><tspan fill="#ffffff">❯ now</tspan><tspan fill="#6b757d">  committed to </tspan><tspan fill="#f2f5f7">wiyw/unoq-llm</tspan><tspan fill="#6b757d"> · </tspan><tspan fill="#aab4bb">"docs: add bring-up log with the debugging journey a..."</tspan><tspan fill="#6b757d"> · 14h ago</tspan></text>
-  <rect class="motion" x="1160" y="27" width="10" height="16" fill="#ffffff">
+  <rect x="4" y="4" width="1192" height="56" rx="10" fill="#0d0e14" stroke="#232534"/>
+  <text x="30" y="40" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="16"><tspan fill="#9ece6a">$</tspan><tspan fill="#8b93b3"> now · committed to </tspan><tspan fill="#a9b1d6">wiyw/wiyw.github.io</tspan><tspan fill="#8b93b3"> · </tspan><tspan fill="#8b93b3">"portfolio: animated backdrop, mobile menu, share ca..."</tspan><tspan fill="#565f89"> · 1m ago</tspan></text>
+  <rect class="motion" x="1160" y="27" width="10" height="16" fill="#7aa2f7">
     <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
   </rect>
-  <rect class="still" x="1160" y="27" width="10" height="16" fill="#ffffff"/>
+  <rect class="still" x="1160" y="27" width="10" height="16" fill="#7aa2f7"/>
 </svg>
