@@ -25,7 +25,7 @@
   <text x="30" y="184" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="17"><tspan fill="#8b93b3">repos</tspan></text>
   <text x="198" y="184" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#a9b1d6">17</text>
   <text x="30" y="212" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="17"><tspan fill="#8b93b3">commits</tspan></text>
-  <text x="198" y="212" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#a9b1d6">69 in 30d</text>
+  <text x="198" y="212" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#a9b1d6">60 in 30d</text>
   <text x="620" y="128" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="17"><tspan fill="#8b93b3">os</tspan></text>
   <text x="788" y="128" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#a9b1d6">macOS / Arch Linux</text>
   <text x="620" y="156" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="17"><tspan fill="#8b93b3">based</tspan></text>
@@ -33,7 +33,7 @@
   <text x="620" y="184" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="17"><tspan fill="#8b93b3">last commit</tspan></text>
   <text x="788" y="184" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#a9b1d6">wiyw/acadellion</text>
   <text x="620" y="212" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="17"><tspan fill="#8b93b3">updated</tspan></text>
-  <text x="788" y="212" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#a9b1d6">2026-12-18</text>
+  <text x="788" y="212" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#a9b1d6">2026-12-19</text>
   <rect x="30" y="244" width="1140" height="12" rx="3" fill="#191b27"/>
   <rect x="30.0" y="244" width="228.0" height="12" fill="#7aa2f7"/>
   <rect x="258.0" y="244" width="216.6" height="12" fill="#7f8cad"/>
