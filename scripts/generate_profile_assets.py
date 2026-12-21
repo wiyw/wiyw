@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
+import base64
 import datetime as dt
 import html
 import json
 import os
+import random
 import subprocess
 import urllib.request
 from pathlib import Path
@@ -11,15 +13,15 @@ USER = "wiyw"
 ORG = "InversionStudios"
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
-MONO = "JetBrains Mono, SF Mono, Menlo, Consolas, monospace"
+FONT = "Silkscreen, SF Mono, Menlo, Consolas, monospace"
 
-BG = "#0d0e14"
-SURFACE = "#13141d"
-SURFACE_2 = "#191b27"
-HAIRLINE = "#232534"
-INK = "#c0caf5"
+BG = "#07070d"
+SURFACE = "#0f1019"
+SURFACE_2 = "#161726"
+HAIRLINE = "#22243a"
+INK = "#e6e9f5"
 BODY = "#a9b1d6"
-MUTE = "#8b93b3"
+MUTE = "#828bb0"
 DIM = "#565f89"
 BLUE = "#7aa2f7"
 GREEN = "#9ece6a"
@@ -27,15 +29,35 @@ YELLOW = "#e0af68"
 RED = "#f7768e"
 
 SHADES = [BLUE, "#7f8cad", "#5d6885", "#454e66", "#2f3547", HAIRLINE]
+RNG = random.Random(7)
 
-STYLE = """  <style>
-    .still { display: none; }
-    @media (prefers-reduced-motion: reduce) {
-      .motion { display: none; }
-      .still { display: block; }
-    }
-  </style>
-"""
+SPECS = [
+    ("os", "macOS · Arch Linux · NixOS"),
+    ("wm", "Aqua · Hyprland"),
+    ("shell", "zsh + powerlevel10k"),
+    ("term", "rex · kitty"),
+    ("editor", "nvim · zed"),
+    ("langs", "go · python · rust · qml · nix"),
+    ("focus", "iOS RE · patch diffing · CVEs"),
+    ("now", "jb-research · geohunt · unoq-llm"),
+    ("rice", "Tokyo Night, mostly"),
+    ("loc", "California, US"),
+]
+
+FONT_B64 = base64.b64encode((ASSETS / "fonts" / "silkscreen-400.woff2").read_bytes()).decode()
+
+STYLE = (
+    "<style>\n"
+    "    @font-face { font-family: 'Silkscreen'; src: url(data:font/woff2;base64,"
+    + FONT_B64
+    + ") format('woff2'); font-weight: 400; }\n"
+    "    .still { display: none; }\n"
+    "    @media (prefers-reduced-motion: reduce) {\n"
+    "      .motion { display: none; }\n"
+    "      .still { display: block; }\n"
+    "    }\n"
+    "  </style>"
+)
 
 
 def github_token():
@@ -60,6 +82,13 @@ def api(path):
 
 def esc(value):
     return html.escape(str(value), quote=True)
+
+
+def clip(value, limit):
+    text = str(value)
+    if len(text) <= limit:
+        return text
+    return text[: max(1, limit - 1)] + "…"
 
 
 def parse_time(value):
@@ -119,43 +148,69 @@ def collect():
     }
 
 
+def pixel_star(x, y, color=BLUE, size=4):
+    cells = [(x, y), (x - size, y), (x + size, y), (x, y - size), (x, y + size)]
+    return "\n".join(f'  <rect x="{cx}" y="{cy}" width="{size}" height="{size}" fill="{color}"/>' for cx, cy in cells)
+
+
 def chrome(title, height):
-    return f'''  <rect x="4" y="4" width="1192" height="{height - 8}" rx="12" fill="{BG}" stroke="{HAIRLINE}"/>
-  <rect x="4" y="4" width="1192" height="40" rx="12" fill="{SURFACE}"/>
+    return f'''  <rect x="4" y="4" width="1192" height="{height - 8}" rx="6" fill="{BG}" stroke="{HAIRLINE}"/>
+  <rect x="4" y="4" width="1192" height="40" rx="6" fill="{SURFACE}"/>
   <rect x="4" y="28" width="1192" height="16" fill="{SURFACE}"/>
   <line x1="4" y1="44" x2="1196" y2="44" stroke="{HAIRLINE}"/>
-  <circle cx="30" cy="24" r="6" fill="{RED}"/>
-  <circle cx="52" cy="24" r="6" fill="{YELLOW}"/>
-  <circle cx="74" cy="24" r="6" fill="{GREEN}"/>
-  <text x="600" y="29" text-anchor="middle" font-family="{MONO}" font-size="13" fill="{MUTE}">{esc(title)}</text>'''
+  <rect x="26" y="20" width="8" height="8" fill="{RED}"/>
+  <rect x="48" y="20" width="8" height="8" fill="{YELLOW}"/>
+  <rect x="70" y="20" width="8" height="8" fill="{GREEN}"/>
+  <text x="600" y="29" text-anchor="middle" font-family="{FONT}" font-size="14" fill="{MUTE}">{esc(title)}</text>'''
 
 
-def prompt(command):
+def prompt(command, y=84):
     return (
-        f'  <text x="30" y="88" font-family="{MONO}" font-size="21">'
+        f'  <text x="30" y="{y}" font-family="{FONT}" font-size="19">'
         f'<tspan fill="{INK}">greyson@mac</tspan><tspan fill="{MUTE}"> ~ </tspan>'
         f'<tspan fill="{GREEN}">%</tspan><tspan fill="{BODY}"> {esc(command)}</tspan></text>'
     )
 
 
-def terminal_row(x, y, label, value):
-    return f'''  <text x="{x}" y="{y}" font-family="{MONO}" font-size="17"><tspan fill="{MUTE}">{esc(label)}</tspan></text>
-  <text x="{x + 168}" y="{y}" font-family="{MONO}" font-size="17" fill="{BODY}">{esc(value)}</text>'''
-
-
-def bars():
-    widths = [420, 340, 390, 270, 320, 210]
-    return "\n".join(
-        f'  <rect x="700" y="{132 + index * 40}" width="{width}" height="8" rx="4" fill="{SHADES[index]}"/>'
-        for index, width in enumerate(widths)
+def row(x, y, label, value, label_width=104, limit=1160, size=17):
+    max_chars = max(4, int((limit - x - label_width) / (size * 0.62)))
+    return (
+        f'  <text x="{x}" y="{y}" font-family="{FONT}" font-size="{size}" fill="{MUTE}">{esc(label)}</text>\n'
+        f'  <text x="{x + label_width}" y="{y}" font-family="{FONT}" font-size="{size}" fill="{BODY}">{esc(clip(value, max_chars))}</text>'
     )
 
 
-def cursor(x, y):
-    return f'''  <rect class="motion" x="{x}" y="{y}" width="11" height="18" fill="{BLUE}">
-    <animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite"/>
-  </rect>
-  <rect class="still" x="{x}" y="{y}" width="11" height="18" fill="{BLUE}"/>'''
+def scattered_stars(count, top, bottom):
+    marks = []
+    for _ in range(count):
+        x = RNG.randrange(20, 1180)
+        y = RNG.randrange(top, bottom)
+        size = RNG.choice([1, 1, 1, 2])
+        color = RNG.choice([INK, MUTE, BLUE])
+        opacity = RNG.choice([0.25, 0.35, 0.5, 0.7])
+        marks.append(f'  <rect x="{x}" y="{y}" width="{size}" height="{size}" fill="{color}" opacity="{opacity}"/>')
+    return "\n".join(marks)
+
+
+def hero(data):
+    rows = []
+    for index, (key, value) in enumerate(SPECS):
+        left = index < 5
+        rows.append(row(30 if left else 620, 132 + (index % 5) * 38, key, value, limit=600 if left else 1160))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">Greyson (wiyw)</title>
+  <desc id="hero-desc">Terminal card with machine specs for reverse engineering work on iOS firmware.</desc>
+{STYLE}
+{chrome("greyson@mac — whoami --verbose", 420)}
+{scattered_stars(34, 54, 400)}
+{pixel_star(1152, 22)}
+{prompt("whoami --verbose")}
+{chr(10).join(rows)}
+  <line x1="30" y1="330" x2="1170" y2="330" stroke="{HAIRLINE}"/>
+  <text x="30" y="368" font-family="{FONT}" font-size="15" fill="{MUTE}"># wiyw.github.io</text>
+  <text x="1170" y="368" text-anchor="end" font-family="{FONT}" font-size="15" fill="{DIM}">updated {esc(data["updated"])}</text>
+</svg>
+'''
 
 
 def status_panel(data):
@@ -167,78 +222,80 @@ def status_panel(data):
         if width <= 0:
             break
         segments.append(
-            f'  <rect x="{30 + 1140 * used / 100:.1f}" y="244" width="{1140 * width / 100:.1f}" height="12" fill="{SHADES[index % len(SHADES)]}"/>'
+            f'  <rect x="{30 + 1140 * used / 100:.1f}" y="252" width="{1140 * width / 100:.1f}" height="12" fill="{SHADES[index % len(SHADES)]}"/>'
         )
         legend.append(f'{esc(name)} {percent}%')
         used += width
     if used < 100:
         segments.append(
-            f'  <rect x="{30 + 1140 * used / 100:.1f}" y="244" width="{1140 * (100 - used) / 100:.1f}" height="12" fill="{HAIRLINE}"/>'
+            f'  <rect x="{30 + 1140 * used / 100:.1f}" y="252" width="{1140 * (100 - used) / 100:.1f}" height="12" fill="{HAIRLINE}"/>'
         )
     rows = [
-        (30, 128, "followers", data["followers"]),
-        (30, 156, "stars", data["stars"]),
-        (30, 184, "repos", data["repos"]),
-        (30, 212, "commits", f'{data["commits"]} in 30d'),
-        (620, 128, "os", "macOS / Arch Linux"),
-        (620, 156, "based", "California, US"),
-        (620, 184, "last commit", data["repository"]),
-        (620, 212, "updated", data["updated"]),
+        row(30, 136, "followers", data["followers"], label_width=120),
+        row(30, 170, "stars", data["stars"], label_width=120),
+        row(30, 204, "repos", data["repos"], label_width=120),
+        row(30, 238, "commits", f'{data["commits"]} in 30d', label_width=120),
+        row(620, 136, "os", "macOS / Arch Linux / NixOS", label_width=90),
+        row(620, 170, "based", "California, US", label_width=90),
+        row(620, 204, "last commit", data["repository"], label_width=120),
+        row(620, 238, "updated", data["updated"], label_width=90),
     ]
-    body = "\n".join(terminal_row(x, y, label, value) for x, y, label, value in rows)
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-labelledby="status-title status-desc">
-  <title id="status-title">Live GitHub status</title>
-  <desc id="status-desc">Terminal panel with live followers, stars, repositories, commits, and language mix.</desc>
+  <title id="status-title">GitHub status</title>
+  <desc id="status-desc">Terminal panel with followers, stars, repositories, commits, and language mix.</desc>
 {STYLE}
 {chrome("greyson@mac — status — zsh", 340)}
 {prompt("status --all")}
-{body}
-  <rect x="30" y="244" width="1140" height="12" rx="3" fill="{SURFACE_2}"/>
+{chr(10).join(rows)}
+  <rect x="30" y="252" width="1140" height="12" fill="{SURFACE_2}"/>
 {chr(10).join(segments)}
-  <text x="30" y="286" font-family="{MONO}" font-size="15" fill="{MUTE}">languages  {" · ".join(legend)}</text>
-  <text x="30" y="318" font-family="{MONO}" font-size="13" fill="{DIM}"># auto-generated · refreshes daily</text>
-{cursor(1150, 304)}
+  <text x="30" y="292" font-family="{FONT}" font-size="14" fill="{MUTE}">languages  {" · ".join(legend)}</text>
+  <text x="30" y="320" font-family="{FONT}" font-size="13" fill="{DIM}"># auto-generated · refreshes daily</text>
+  <rect class="motion" x="1150" y="306" width="10" height="16" fill="{BLUE}">
+    <animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite"/>
+  </rect>
+  <rect class="still" x="1150" y="306" width="10" height="16" fill="{BLUE}"/>
 </svg>
 '''
 
 
 def now_line(data):
-    message = data["message"]
-    if len(message) > 54:
-        message = message[:51] + "..."
+    message = clip(data["message"], 54)
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 64" width="1200" height="64" role="img" aria-labelledby="now-title now-desc">
   <title id="now-title">Latest activity</title>
   <desc id="now-desc">The most recent public push and how long ago it happened.</desc>
 {STYLE}
-  <rect x="4" y="4" width="1192" height="56" rx="10" fill="{BG}" stroke="{HAIRLINE}"/>
-  <text x="30" y="40" font-family="{MONO}" font-size="16"><tspan fill="{GREEN}">$</tspan><tspan fill="{MUTE}"> now · committed to </tspan><tspan fill="{BODY}">{esc(data["repository"])}</tspan><tspan fill="{MUTE}"> · </tspan><tspan fill="{MUTE}">"{esc(message)}"</tspan><tspan fill="{DIM}"> · {esc(relative_time(data["when"]))}</tspan></text>
-  <rect class="motion" x="1160" y="27" width="10" height="16" fill="{BLUE}">
-    <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
-  </rect>
-  <rect class="still" x="1160" y="27" width="10" height="16" fill="{BLUE}"/>
+  <rect x="4" y="4" width="1192" height="56" rx="4" fill="{BG}" stroke="{HAIRLINE}"/>
+  <text x="30" y="40" font-family="{FONT}" font-size="16"><tspan fill="{GREEN}">$</tspan><tspan fill="{MUTE}"> now · committed to </tspan><tspan fill="{BODY}">{esc(data["repository"])}</tspan><tspan fill="{MUTE}"> · </tspan><tspan fill="{MUTE}">"{esc(message)}"</tspan><tspan fill="{DIM}"> · {esc(relative_time(data["when"]))}</tspan></text>
 </svg>
 '''
 
 
 def project_card(name, about, stack, data):
     rows = [
-        (30, 140, "name", name),
-        (30, 178, "about", about),
-        (30, 216, "stack", stack),
-        (30, 254, "stars", data["repo_stars"].get(name, 0)),
-        (30, 292, "repo", f"{USER}/{name}"),
+        row(30, 146, "name", name, limit=650),
+        row(30, 188, "about", about, limit=650),
+        row(30, 230, "stack", stack, limit=650),
+        row(30, 272, "stars", data["repo_stars"].get(name, 0), limit=650),
+        row(30, 314, "repo", f"{USER}/{name}", limit=650),
     ]
-    body = "\n".join(terminal_row(x, y, label, value) for x, y, label, value in rows)
+    widths = [420, 340, 390, 270, 320, 210]
+    bars = "\n".join(
+        f'  <rect x="700" y="{140 + index * 44}" width="{width}" height="10" fill="{SHADES[index]}"/>'
+        for index, width in enumerate(widths)
+    )
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-labelledby="card-title card-desc">
   <title id="card-title">{esc(name)}</title>
   <desc id="card-desc">{esc(about)}</desc>
 {STYLE}
 {chrome(f"greyson@mac — {name} — zsh", 600)}
+{scattered_stars(26, 54, 580)}
+{pixel_star(1152, 22)}
 {prompt(f"cat {name}.md")}
-{body}
-  <line x1="660" y1="110" x2="660" y2="470" stroke="{HAIRLINE}"/>
-{bars()}
-  <text x="30" y="540" font-family="{MONO}" font-size="13" fill="{DIM}"># auto-generated · refreshes daily</text>
+{chr(10).join(rows)}
+  <line x1="660" y1="110" x2="660" y2="500" stroke="{HAIRLINE}"/>
+{bars}
+  <text x="30" y="556" font-family="{FONT}" font-size="13" fill="{DIM}"># auto-generated · refreshes daily</text>
 </svg>
 '''
 
@@ -247,35 +304,42 @@ def org_card(org, about):
     data = api(f"orgs/{org}")
     site = data.get("blog") or ""
     rows = [
-        (30, 140, "name", data.get("name") or org),
-        (30, 178, "about", about),
-        (30, 216, "site", site),
-        (30, 254, "repos", data.get("public_repos", 0)),
-        (30, 292, "org", data.get("login") or org),
+        row(30, 146, "name", data.get("name") or org, limit=650),
+        row(30, 188, "about", about, limit=650),
+        row(30, 230, "site", site, limit=650),
+        row(30, 272, "repos", data.get("public_repos", 0), limit=650),
+        row(30, 314, "org", data.get("login") or org, limit=650),
     ]
-    body = "\n".join(terminal_row(x, y, label, value) for x, y, label, value in rows)
+    widths = [420, 340, 390, 270, 320, 210]
+    bars = "\n".join(
+        f'  <rect x="700" y="{140 + index * 44}" width="{width}" height="10" fill="{SHADES[index]}"/>'
+        for index, width in enumerate(widths)
+    )
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-labelledby="card-title card-desc">
   <title id="card-title">{esc(org)}</title>
   <desc id="card-desc">{esc(about)}</desc>
 {STYLE}
 {chrome(f"greyson@mac — {org} — zsh", 600)}
+{scattered_stars(26, 54, 580)}
+{pixel_star(1152, 22)}
 {prompt(f"cat {org}.md")}
-{body}
-  <line x1="660" y1="110" x2="660" y2="470" stroke="{HAIRLINE}"/>
-{bars()}
-  <text x="30" y="540" font-family="{MONO}" font-size="13" fill="{DIM}"># {esc(site)}</text>
+{chr(10).join(rows)}
+  <line x1="660" y1="110" x2="660" y2="500" stroke="{HAIRLINE}"/>
+{bars}
+  <text x="30" y="556" font-family="{FONT}" font-size="13" fill="{DIM}"># {esc(site)}</text>
 </svg>
 '''
 
 
 def main():
     data = collect()
+    (ASSETS / "hero.svg").write_text(hero(data))
     (ASSETS / "status-panel.svg").write_text(status_panel(data))
     (ASSETS / "now.svg").write_text(now_line(data))
     cards = ASSETS / "cards"
     (cards / "jb-research.svg").write_text(project_card("jb-research", "iOS 27.0.1 → 27.2 patch diffing", "Python · ipsw", data))
     (cards / "sekaipop-omdrop.svg").write_text(project_card("sekaipop-omdrop", "Omdrop plugin for SekaiPop", "QML · JavaScript", data))
-    (cards / "lfs-build.svg").write_text(project_card("lfs-build", "yes i am building linux arm from scratch you cant stop me", "Shell", data))
+    (cards / "lfs-build.svg").write_text(project_card("lfs-build", "linux arm from scratch", "Shell", data))
     (cards / "unoq-llm.svg").write_text(project_card("unoq-llm", "Yocto layer for the Arduino UNO Q", "Shell · Yocto", data))
     (cards / "inversionstudios.svg").write_text(org_card(ORG, "Real estate photography · 3D modeling"))
 
