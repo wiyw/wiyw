@@ -3,6 +3,7 @@ import base64
 import datetime as dt
 import html
 import json
+import math
 import os
 import random
 import subprocess
@@ -114,6 +115,41 @@ def relative_time(value):
     if seconds < 2592000:
         return f"{seconds // 86400}d ago"
     return f"{seconds // 2592000}mo ago"
+
+
+def graphql(query, variables):
+    token = github_token()
+    if not token:
+        raise RuntimeError("No GitHub token for GraphQL")
+    body = json.dumps({"query": query, "variables": variables}).encode()
+    request = urllib.request.Request(
+        "https://api.github.com/graphql",
+        data=body,
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+            "User-Agent": "wiyw-profile-generator",
+        },
+    )
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return json.load(response)
+
+
+def contributions():
+    query = """query($login: String!) {
+      user(login: $login) {
+        contributionsCollection {
+          contributionCalendar {
+            totalContributions
+            weeks { contributionDays { date contributionCount } }
+          }
+        }
+      }
+    }"""
+    payload = graphql(query, {"login": USER})
+    calendar = payload["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+    days = [day for week in calendar["weeks"] for day in week["contributionDays"]]
+    return {"total": calendar["totalContributions"], "days": days}
 
 
 def collect():
@@ -341,6 +377,7 @@ def org_card(org, about):
 
 
 def ascii_hero():
+    width, height = 1200, 320
     cell = 14
     name = [
         "██     ██ ██ ██   ██ ██     ██",
@@ -349,11 +386,9 @@ def ascii_hero():
         "██ ███ ██ ██   ███   ██ ███ ██",
         " ██   ██  ██    █     ██   ██ ",
     ]
-    width = 1200
-    height = 220
     name_w = len(name[0]) * cell
     x0 = (width - name_w) / 2
-    y0 = 62
+    y0 = 92
 
     letters = []
     for row, line in enumerate(name):
@@ -366,22 +401,20 @@ def ascii_hero():
     star_colors = [INK, MUTE, BLUE, BODY]
     static_stars = []
     glints = []
-    for _ in range(46):
+    for _ in range(64):
         x = RNG.randrange(16, width - 16)
         y = RNG.randrange(14, height - 14)
         size = RNG.choice([2, 2, 3, 4])
         color = RNG.choice(star_colors)
-        opacity = RNG.choice([0.25, 0.35, 0.5])
-        static_stars.append(
-            f'  <rect x="{x}" y="{y}" width="{size}" height="{size}" fill="{color}" opacity="{opacity}"/>'
-        )
-    for _ in range(14):
+        opacity = RNG.choice([0.2, 0.3, 0.45])
+        static_stars.append(f'  <rect x="{x}" y="{y}" width="{size}" height="{size}" fill="{color}" opacity="{opacity}"/>')
+    for _ in range(18):
         x = RNG.randrange(16, width - 16)
         y = RNG.randrange(14, height - 14)
         size = RNG.choice([3, 4, 5])
         color = RNG.choice([INK, BLUE])
         dur = RNG.choice([2.4, 3.2, 4.0, 4.8])
-        begin = round(RNG.uniform(0, 4), 1)
+        begin = round(RNG.uniform(0, 5), 1)
         glints.append(
             f'  <g class="motion">\n'
             f'    <rect x="{x}" y="{y}" width="{size}" height="{size}" fill="{color}" opacity="0.2">\n'
@@ -390,22 +423,140 @@ def ascii_hero():
             f'  </g>'
         )
 
+    planet = []
+    px, py, radius = 1030, 244, 46
+    step = 4
+    ramp = [SURFACE, "#1a2450", "#2b3a74", "#44589e", "#6b82c4", "#9ab8ff"]
+    for dy in range(-radius + step, radius, step):
+        sy = dy + step / 2
+        half = int((radius * radius - sy * sy) ** 0.5)
+        runs = []
+        current = None
+        start = 0
+        for dx in range(-half, half + 1, step):
+            sx = dx + step / 2
+            nz = max(0.0, 1 - (sx * sx + sy * sy) / (radius * radius)) ** 0.5
+            light = max(0.0, (sx / radius) * -0.5 + (sy / radius) * -0.55 + nz * 0.67)
+            band = 0.5 + 0.5 * math.sin(sy * 0.22)
+            level = round(min(1.0, band * 0.3 + light * 0.75) * (len(ramp) - 1))
+            if current is None:
+                current, start = level, dx
+            elif level != current:
+                runs.append((start, dx - step, current))
+                current, start = level, dx
+        if current is not None:
+            runs.append((start, half, current))
+        for run_start, run_end, level in runs:
+            if run_end <= run_start:
+                continue
+            planet.append(
+                f'  <rect x="{px + run_start}" y="{py + dy}" width="{run_end - run_start}" height="{step}" fill="{ramp[level]}"/>'
+            )
+
+    motion = f'''  <g class="motion">
+    <g>
+      <animateMotion dur="16s" repeatCount="indefinite" path="M {px - 86},{py} a 86 30 0 1 0 172 0 a 86 30 0 1 0 -172 0"/>
+      <rect x="-4" y="-4" width="8" height="8" fill="{BODY}"/>
+      <rect x="-4" y="-4" width="3" height="3" fill="{INK}"/>
+    </g>
+  </g>
+  <g class="motion">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 0; -1380 70" dur="28s" repeatCount="indefinite"/>
+      <rect x="1158" y="44" width="12" height="6" fill="{MUTE}"/>
+      <rect x="1150" y="42" width="5" height="10" fill="{BLUE}"/>
+      <rect x="1173" y="42" width="5" height="10" fill="{BLUE}"/>
+      <rect x="1170" y="45" width="2" height="2" fill="{RED}">
+        <animate attributeName="opacity" values="1;0;1" dur="1.2s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+  </g>
+  <g class="motion">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 0; -900 150; -900 150" keyTimes="0; 0.3; 1" dur="11s" repeatCount="indefinite"/>
+      <rect x="1050" y="30" width="6" height="6" fill="{INK}"/>
+      <rect x="1038" y="27" width="4" height="4" fill="{BLUE}" opacity="0.8"/>
+      <rect x="1029" y="25" width="3" height="3" fill="{BLUE}" opacity="0.6"/>
+      <rect x="1022" y="23" width="2" height="2" fill="{BLUE}" opacity="0.4"/>
+    </g>
+  </g>
+  <g class="motion">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 0; -700 120; -700 120" keyTimes="0; 0.22; 1" dur="17s" begin="6s" repeatCount="indefinite"/>
+      <rect x="980" y="200" width="5" height="5" fill="{INK}"/>
+      <rect x="969" y="197" width="3" height="3" fill="{BLUE}" opacity="0.7"/>
+      <rect x="961" y="195" width="2" height="2" fill="{BLUE}" opacity="0.5"/>
+    </g>
+  </g>'''
+
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-labelledby="ascii-title ascii-desc">
   <title id="ascii-title">wiyw</title>
-  <desc id="ascii-desc">The name wiyw in pixel block letters, surrounded by a twinkling star field with a passing shooting star.</desc>
+  <desc id="ascii-desc">The name wiyw in pixel block letters in a deep-space scene with a ringed-out planet, an orbiting moon, a passing satellite and shooting stars.</desc>
 {MOTION_STYLE}
 {chr(10).join(static_stars)}
 {chr(10).join(glints)}
-  <g class="motion">
-    <g>
-      <animateTransform attributeName="transform" type="translate" values="0 0; -760 120; -760 120" keyTimes="0; 0.28; 1" dur="9s" repeatCount="indefinite"/>
-      <rect x="1070" y="34" width="6" height="6" fill="{INK}"/>
-      <rect x="1056" y="30" width="4" height="4" fill="{BLUE}" opacity="0.8"/>
-      <rect x="1046" y="27" width="3" height="3" fill="{BLUE}" opacity="0.6"/>
-      <rect x="1038" y="25" width="2" height="2" fill="{BLUE}" opacity="0.4"/>
-    </g>
-  </g>
+{motion}
+{chr(10).join(planet)}
 {chr(10).join(letters)}
+</svg>
+'''
+
+def constellation(data):
+    cell = 16
+    gap = 2
+    step = cell + gap
+    days = data["days"]
+    weeks = (len(days) + 6) // 7
+    x0 = (1200 - weeks * step) / 2
+    y0 = 96
+    ramp = [SURFACE_2, "#2b3a74", "#44589e", "#6b82c4", "#9ab8ff", YELLOW]
+
+    marks = []
+    glints = []
+    for index, day in enumerate(days):
+        count = day["contributionCount"]
+        x = x0 + (index // 7) * step
+        y = y0 + (index % 7) * step
+        if count == 0:
+            marks.append(f'  <rect x="{x:.0f}" y="{y:.0f}" width="4" height="4" fill="{SURFACE_2}"/>')
+            continue
+        level = 1 if count <= 2 else 2 if count <= 5 else 3 if count <= 10 else 4 if count <= 20 else 5
+        size = round(8 + min(count, 20) / 20 * 8)
+        offset = (cell - size) / 2
+        color = ramp[level]
+        marks.append(
+            f'  <rect x="{x + offset:.0f}" y="{y + offset:.0f}" width="{size}" height="{size}" fill="{color}"/>'
+        )
+        if count >= 8:
+            begin = round(RNG.uniform(0, 6), 1)
+            dur = RNG.choice([2.4, 3.2, 4.0])
+            glints.append(
+                f'  <g class="motion">\n'
+                f'    <rect x="{x + offset:.0f}" y="{y + offset:.0f}" width="{size}" height="{size}" fill="{INK}" opacity="0">\n'
+                f'      <animate attributeName="opacity" values="0;0.75;0" dur="{dur}s" begin="{begin}s" repeatCount="indefinite"/>\n'
+                f'    </rect>\n'
+                f'  </g>'
+            )
+
+    legend_y = y0 + 7 * step + 34
+    legend = [f'  <text x="{x0:.0f}" y="{legend_y}" font-family="{FONT}" font-size="14" fill="{MUTE}">less</text>']
+    for index, color in enumerate(ramp):
+        legend.append(f'  <rect x="{x0 + 54 + index * 18}" y="{legend_y - 11}" width="10" height="10" fill="{color}"/>')
+    legend.append(
+        f'  <text x="{x0 + 54 + len(ramp) * 18 + 6}" y="{legend_y}" font-family="{FONT}" font-size="14" fill="{MUTE}">more</text>'
+    )
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="con-title con-desc">
+  <title id="con-title">Contribution constellation</title>
+  <desc id="con-desc">The last year of GitHub contributions as a pixel star map, {data["total"]} in total.</desc>
+{STYLE}
+{chrome("greyson@mac — constellation — zsh", 300)}
+{prompt("contributions --year")}
+{chr(10).join(marks)}
+{chr(10).join(glints)}
+{chr(10).join(legend)}
+  <text x="1170" y="{legend_y}" text-anchor="end" font-family="{FONT}" font-size="14" fill="{BODY}">{data["total"]} contributions</text>
+  <text x="30" y="282" font-family="{FONT}" font-size="13" fill="{DIM}"># contribution calendar · auto-generated</text>
 </svg>
 '''
 
@@ -413,6 +564,10 @@ def ascii_hero():
 def main():
     data = collect()
     (ASSETS / "ascii.svg").write_text(ascii_hero())
+    try:
+        (ASSETS / "constellation.svg").write_text(constellation(contributions()))
+    except Exception:
+        pass
     (ASSETS / "hero.svg").write_text(hero(data))
     (ASSETS / "status-panel.svg").write_text(status_panel(data))
     (ASSETS / "now.svg").write_text(now_line(data))

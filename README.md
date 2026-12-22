@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/ascii.svg" alt="wiyw" width="100%" />
+<img src="assets/ascii.svg" alt="wiyw - pixel space scene with a planet, orbiting moon, satellite and shooting stars" width="100%" />
 
 reverse engineer &nbsp;·&nbsp; iOS firmware &nbsp;·&nbsp; patch diffing &nbsp;·&nbsp; CVEs
 
@@ -46,6 +46,8 @@ Detect beats, drops and song sections, then export timeline markers.
 <img src="assets/now.svg" alt="Most recent public commit" width="100%" />
 
 <img src="assets/status-panel.svg" alt="GitHub status panel" width="100%" />
+
+<img src="assets/constellation.svg" alt="The last year of contributions as a pixel star map" width="100%" />
 
 </div>
 
