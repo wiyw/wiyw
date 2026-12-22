@@ -1,38 +1,43 @@
 <div align="center">
 
-<img src="assets/hero.svg" alt="greyson@mac: whoami --verbose" width="100%" />
+<img src="assets/ascii.svg" alt="wiyw" width="100%" />
 
-**Greyson** · reverse engineer · iOS firmware, patch diffing, CVEs
+reverse engineer &nbsp;·&nbsp; iOS firmware &nbsp;·&nbsp; patch diffing &nbsp;·&nbsp; CVEs
 
-[website](https://wiyw.github.io) · [github](https://github.com/wiyw) · [discord](https://discord.com/users/1405986482283352185)
+[wiyw.github.io](https://wiyw.github.io) &nbsp;·&nbsp; [github](https://github.com/wiyw) &nbsp;·&nbsp; [discord](https://discord.com/users/1405986482283352185)
 
 </div>
 
 ## work
 
-<div align="center">
+**[jb-research](https://github.com/wiyw/jb-research)** &nbsp;·&nbsp; <samp>ios · ipsw · cve</samp><br>
+iOS 27.0.1 → 27.2 patch diffing, CVE analysis, and a virtual iPhone in the loop.
 
-<table>
-<tr>
-<td width="50%"><a href="https://github.com/InversionStudios"><img src="assets/cards/inversionstudios.svg" alt="Inversion Studios - real estate photography and 3D modeling" width="100%" /></a></td>
-<td width="50%"><a href="https://github.com/wiyw/lfs-build"><img src="assets/cards/lfs-build.svg" alt="lfs-build - linux arm from scratch" width="100%" /></a></td>
-</tr>
-<tr>
-<td width="50%"><a href="https://github.com/wiyw/jb-research"><img src="assets/cards/jb-research.svg" alt="jb-research - iOS patch diffing and reverse engineering" width="100%" /></a></td>
-<td width="50%"><a href="https://github.com/wiyw/unoq-llm"><img src="assets/cards/unoq-llm.svg" alt="unoq-llm - a Yocto layer for the Arduino UNO Q" width="100%" /></a></td>
-</tr>
-</table>
+**[geohunt](https://github.com/wiyw/geohunt)** &nbsp;·&nbsp; <samp>go · osint</samp><br>
+OSINT image and video geolocation in one Go binary, zero API keys.
 
-<p><a href="https://github.com/wiyw?tab=repositories">all repositories →</a></p>
+**[SekaiPop](https://github.com/wiyw/SekaiPop)** &nbsp;·&nbsp; <samp>qml · quickshell</samp><br>
+A Project Sekai inspired Quickshell rice.
 
-<details>
-<summary><sub>more repositories</sub></summary>
+**[unoq-llm](https://github.com/wiyw/unoq-llm)** &nbsp;·&nbsp; <samp>yocto · shell</samp><br>
+Yocto layer for the Arduino UNO Q, tuned for llama.cpp on Adreno 702.
 
-<p><sub><a href="https://github.com/wiyw/orbi-app-security-pocs">orbi-app-security-pocs</a> · <a href="https://github.com/wiyw/slack-clone">slack-clone</a> · <a href="https://github.com/wiyw/Invention-Convention-2026">Invention-Convention-2026</a> · <a href="https://github.com/wiyw/capplayground">capplayground</a> · <a href="https://github.com/wiyw/sekaipop-omdrop">sekaipop-omdrop</a> · <a href="https://github.com/wiyw/davinci-auto-marker">davinci-auto-marker</a></sub></p>
+**[Inversion Studios](https://github.com/InversionStudios)** &nbsp;·&nbsp; <samp>real estate photography · 3d modeling</samp><br>
+A studio for real estate photography and 3D modeling.
 
-</details>
+**[resolve-free-suite](https://github.com/InversionStudios/resolve-free-suite)** &nbsp;·&nbsp; <samp>python · pyqt6</samp><br>
+All-in-one external automation suite for DaVinci Resolve Free on macOS.
 
-</div>
+**[davinci-auto-marker](https://github.com/InversionStudios/davinci-auto-marker)** &nbsp;·&nbsp; <samp>python · audio</samp><br>
+Detect beats, drops and song sections, then export timeline markers.
+
+## stack
+
+<samp>go &nbsp; python &nbsp; rust &nbsp; qml &nbsp; nix &nbsp; shell</samp>
+
+<samp>macOS &nbsp; Arch Linux &nbsp; NixOS &nbsp; Hyprland</samp>
+
+<samp>ipsw &nbsp; Zword &nbsp; Cutter &nbsp; Ghidra &nbsp; vphone</samp>
 
 ## status
 

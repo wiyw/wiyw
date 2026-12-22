@@ -60,6 +60,15 @@ STYLE = (
 )
 
 
+
+MOTION_STYLE = """  <style>
+    .still { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .motion { display: none; }
+      .still { display: block; }
+    }
+  </style>"""
+
 def github_token():
     token = os.environ.get("GITHUB_TOKEN", "").strip()
     if token:
@@ -331,8 +340,79 @@ def org_card(org, about):
 '''
 
 
+def ascii_hero():
+    cell = 14
+    name = [
+        "██     ██ ██ ██   ██ ██     ██",
+        "██     ██ ██ ██   ██ ██     ██",
+        "██  █  ██ ██  ██ ██  ██  █  ██",
+        "██ ███ ██ ██   ███   ██ ███ ██",
+        " ██   ██  ██    █     ██   ██ ",
+    ]
+    width = 1200
+    height = 220
+    name_w = len(name[0]) * cell
+    x0 = (width - name_w) / 2
+    y0 = 62
+
+    letters = []
+    for row, line in enumerate(name):
+        for col, ch in enumerate(line):
+            if ch == "█":
+                letters.append(
+                    f'  <rect x="{x0 + col * cell:.0f}" y="{y0 + row * cell}" width="{cell}" height="{cell}" fill="{INK}"/>'
+                )
+
+    star_colors = [INK, MUTE, BLUE, BODY]
+    static_stars = []
+    glints = []
+    for _ in range(46):
+        x = RNG.randrange(16, width - 16)
+        y = RNG.randrange(14, height - 14)
+        size = RNG.choice([2, 2, 3, 4])
+        color = RNG.choice(star_colors)
+        opacity = RNG.choice([0.25, 0.35, 0.5])
+        static_stars.append(
+            f'  <rect x="{x}" y="{y}" width="{size}" height="{size}" fill="{color}" opacity="{opacity}"/>'
+        )
+    for _ in range(14):
+        x = RNG.randrange(16, width - 16)
+        y = RNG.randrange(14, height - 14)
+        size = RNG.choice([3, 4, 5])
+        color = RNG.choice([INK, BLUE])
+        dur = RNG.choice([2.4, 3.2, 4.0, 4.8])
+        begin = round(RNG.uniform(0, 4), 1)
+        glints.append(
+            f'  <g class="motion">\n'
+            f'    <rect x="{x}" y="{y}" width="{size}" height="{size}" fill="{color}" opacity="0.2">\n'
+            f'      <animate attributeName="opacity" values="0.15;0.95;0.15" dur="{dur}s" begin="{begin}s" repeatCount="indefinite"/>\n'
+            f'    </rect>\n'
+            f'  </g>'
+        )
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-labelledby="ascii-title ascii-desc">
+  <title id="ascii-title">wiyw</title>
+  <desc id="ascii-desc">The name wiyw in pixel block letters, surrounded by a twinkling star field with a passing shooting star.</desc>
+{MOTION_STYLE}
+{chr(10).join(static_stars)}
+{chr(10).join(glints)}
+  <g class="motion">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 0; -760 120; -760 120" keyTimes="0; 0.28; 1" dur="9s" repeatCount="indefinite"/>
+      <rect x="1070" y="34" width="6" height="6" fill="{INK}"/>
+      <rect x="1056" y="30" width="4" height="4" fill="{BLUE}" opacity="0.8"/>
+      <rect x="1046" y="27" width="3" height="3" fill="{BLUE}" opacity="0.6"/>
+      <rect x="1038" y="25" width="2" height="2" fill="{BLUE}" opacity="0.4"/>
+    </g>
+  </g>
+{chr(10).join(letters)}
+</svg>
+'''
+
+
 def main():
     data = collect()
+    (ASSETS / "ascii.svg").write_text(ascii_hero())
     (ASSETS / "hero.svg").write_text(hero(data))
     (ASSETS / "status-panel.svg").write_text(status_panel(data))
     (ASSETS / "now.svg").write_text(now_line(data))
