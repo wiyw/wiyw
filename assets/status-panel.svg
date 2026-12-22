@@ -23,26 +23,26 @@
   <text x="30" y="170" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#828bb0">stars</text>
   <text x="150" y="170" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#a9b1d6">4</text>
   <text x="30" y="204" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#828bb0">repos</text>
-  <text x="150" y="204" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#a9b1d6">18</text>
+  <text x="150" y="204" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#a9b1d6">19</text>
   <text x="30" y="238" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#828bb0">commits</text>
-  <text x="150" y="238" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#a9b1d6">83 in 30d</text>
+  <text x="150" y="238" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#a9b1d6">109 in 30d</text>
   <text x="620" y="136" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#828bb0">os</text>
   <text x="710" y="136" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#a9b1d6">macOS / Arch Linux / NixOS</text>
   <text x="620" y="170" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#828bb0">based</text>
   <text x="710" y="170" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#a9b1d6">California, US</text>
   <text x="620" y="204" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#828bb0">last commit</text>
-  <text x="740" y="204" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#a9b1d6">wiyw/wiyw</text>
+  <text x="740" y="204" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#a9b1d6">wiyw/mac-nix</text>
   <text x="620" y="238" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#828bb0">updated</text>
-  <text x="710" y="238" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#a9b1d6">2026-12-21</text>
+  <text x="710" y="238" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#a9b1d6">2026-12-22</text>
   <rect x="30" y="252" width="1140" height="12" fill="#161726"/>
   <rect x="30.0" y="252" width="216.6" height="12" fill="#7aa2f7"/>
   <rect x="246.6" y="252" width="193.8" height="12" fill="#7f8cad"/>
-  <rect x="440.4" y="252" width="171.0" height="12" fill="#5d6885"/>
-  <rect x="611.4" y="252" width="79.8" height="12" fill="#454e66"/>
-  <rect x="691.2" y="252" width="79.8" height="12" fill="#2f3547"/>
-  <rect x="771.0" y="252" width="79.8" height="12" fill="#22243a"/>
-  <rect x="850.8" y="252" width="319.2" height="12" fill="#22243a"/>
-  <text x="30" y="292" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="14" fill="#828bb0">languages  Python 19% · TypeScript 17% · Shell 15% · HTML 7% · JavaScript 7% · QML 7%</text>
+  <rect x="440.4" y="252" width="182.4" height="12" fill="#5d6885"/>
+  <rect x="622.8" y="252" width="91.2" height="12" fill="#454e66"/>
+  <rect x="714.0" y="252" width="79.8" height="12" fill="#2f3547"/>
+  <rect x="793.8" y="252" width="79.8" height="12" fill="#22243a"/>
+  <rect x="873.6" y="252" width="296.4" height="12" fill="#22243a"/>
+  <text x="30" y="292" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="14" fill="#828bb0">languages  Python 19% · Shell 17% · TypeScript 16% · JavaScript 8% · HTML 7% · QML 7%</text>
   <text x="30" y="320" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="13" fill="#565f89"># auto-generated · refreshes daily</text>
   <rect class="motion" x="1150" y="306" width="10" height="16" fill="#7aa2f7">
     <animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite"/>
