@@ -10,5 +10,5 @@
     }
   </style>
   <rect x="4" y="4" width="1192" height="56" rx="4" fill="#07070d" stroke="#22243a"/>
-  <text x="30" y="40" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="16"><tspan fill="#9ece6a">$</tspan><tspan fill="#828bb0"> now · committed to </tspan><tspan fill="#a9b1d6">wiyw/mac-nix</tspan><tspan fill="#828bb0"> · </tspan><tspan fill="#828bb0">"docs: add AGENTS.md"</tspan><tspan fill="#565f89"> · 7h ago</tspan></text>
+  <text x="30" y="40" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="16"><tspan fill="#9ece6a">$</tspan><tspan fill="#828bb0"> now · committed to </tspan><tspan fill="#a9b1d6">wiyw/mac-nix</tspan><tspan fill="#828bb0"> · </tspan><tspan fill="#828bb0">"rice: borders hook, terminal padding/opacity, raycast…"</tspan><tspan fill="#565f89"> · 20h ago</tspan></text>
 </svg>

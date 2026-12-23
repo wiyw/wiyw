@@ -25,7 +25,7 @@
   <text x="30" y="204" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#828bb0">repos</text>
   <text x="150" y="204" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#a9b1d6">19</text>
   <text x="30" y="238" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#828bb0">commits</text>
-  <text x="150" y="238" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#a9b1d6">109 in 30d</text>
+  <text x="150" y="238" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#a9b1d6">118 in 30d</text>
   <text x="620" y="136" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#828bb0">os</text>
   <text x="710" y="136" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#a9b1d6">macOS / Arch Linux / NixOS</text>
   <text x="620" y="170" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#828bb0">based</text>
@@ -33,7 +33,7 @@
   <text x="620" y="204" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#828bb0">last commit</text>
   <text x="740" y="204" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#a9b1d6">wiyw/mac-nix</text>
   <text x="620" y="238" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#828bb0">updated</text>
-  <text x="710" y="238" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#a9b1d6">2026-12-22</text>
+  <text x="710" y="238" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#a9b1d6">2026-12-23</text>
   <rect x="30" y="252" width="1140" height="12" fill="#161726"/>
   <rect x="30.0" y="252" width="216.6" height="12" fill="#7aa2f7"/>
   <rect x="246.6" y="252" width="193.8" height="12" fill="#7f8cad"/>
