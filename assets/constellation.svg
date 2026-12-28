@@ -383,6 +383,7 @@
   <rect x="1041" y="186" width="4" height="4" fill="#161726"/>
   <rect x="1044" y="207" width="10" height="10" fill="#44589e"/>
   <rect x="1059" y="96" width="4" height="4" fill="#161726"/>
+  <rect x="1059" y="114" width="4" height="4" fill="#161726"/>
   <g class="motion">
     <rect x="556" y="152" width="13" height="13" fill="#e6e9f5" opacity="0">
       <animate attributeName="opacity" values="0;0.75;0" dur="2.4s" begin="1.6s" repeatCount="indefinite"/>
