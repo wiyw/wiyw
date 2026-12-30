@@ -21,7 +21,7 @@
   <text x="30" y="136" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#828bb0">followers</text>
   <text x="150" y="136" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#a9b1d6">6</text>
   <text x="30" y="170" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#828bb0">stars</text>
-  <text x="150" y="170" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#a9b1d6">4</text>
+  <text x="150" y="170" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#a9b1d6">5</text>
   <text x="30" y="204" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#828bb0">repos</text>
   <text x="150" y="204" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#a9b1d6">20</text>
   <text x="30" y="238" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#828bb0">commits</text>
@@ -33,7 +33,7 @@
   <text x="620" y="204" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#828bb0">last commit</text>
   <text x="740" y="204" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#a9b1d6">wiyw/Terminus</text>
   <text x="620" y="238" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#828bb0">updated</text>
-  <text x="710" y="238" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#a9b1d6">2026-12-29</text>
+  <text x="710" y="238" font-family="Silkscreen, SF Mono, Menlo, Consolas, monospace" font-size="17" fill="#a9b1d6">2026-12-30</text>
   <rect x="30" y="252" width="1140" height="12" fill="#161726"/>
   <rect x="30.0" y="252" width="205.2" height="12" fill="#7aa2f7"/>
   <rect x="235.2" y="252" width="182.4" height="12" fill="#7f8cad"/>
